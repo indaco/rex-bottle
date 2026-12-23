@@ -1,0 +1,45 @@
+# Git hooks. Install them once with: prek install
+default_install_hook_types = ["pre-commit", "commit-msg", "pre-push"]
+default_stages = ["pre-commit", "pre-push"]
+
+[[repos]]
+repo = "builtin"
+# The whitespace and end-of-file fixers run on commit only.
+hooks = [
+  { id = "trailing-whitespace", args = ["--markdown-linebreak-ext=md"], stages = ["pre-commit"] },
+  { id = "end-of-file-fixer", stages = ["pre-commit"] },
+  { id = "check-added-large-files", stages = ["pre-commit"] },
+  { id = "check-merge-conflict" },
+  { id = "check-toml" },
+  { id = "check-yaml" },
+]
+
+[[repos]]
+repo = "https://github.com/compilerla/conventional-pre-commit"
+rev = "v4.5.0"
+hooks = [{ id = "conventional-pre-commit", stages = ["commit-msg"] }]
+
+[[repos]]
+repo = "https://github.com/JohnnyMorganz/StyLua"
+rev = "v2.7.0"
+hooks = [{ id = "stylua-github" }]
+
+[[repos]]
+repo = "https://github.com/scop/pre-commit-shfmt"
+rev = "v3.15.0-1"
+hooks = [{ id = "shfmt", args = ["-w", "-i", "2", "-ci"] }]
+
+[[repos]]
+repo = "https://github.com/shellcheck-py/shellcheck-py"
+rev = "v0.12.0.1"
+hooks = [{ id = "shellcheck" }]
+
+[[repos]]
+repo = "local"
+# luacheck comes from the system. The tests run in Rex's own Lua.
+hooks = [
+  { id = "luacheck", name = "luacheck", language = "system", entry = "luacheck", types = ["lua"] },
+  { id = "lua-tests", name = "lua tests", language = "system", entry = "rex do tests/run.lua", pass_filenames = false, stages = ["pre-push"] },
+  { id = "recorder-tests", name = "recorder tests", language = "system", entry = "rex do tests/recorder.lua", pass_filenames = false, stages = ["pre-push"] },
+  { id = "install-tests", name = "install tests", language = "system", entry = "sh tests/install.sh", pass_filenames = false, stages = ["pre-push"] },
+]
