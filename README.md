@@ -8,6 +8,8 @@
 
 Leave a one-line note in Rex. Select the moment when the note opens. The note waits, then opens where you work.
 
+![Simulated demo: a note is left while an agent works, and opens when the agent finishes](assets/rex-bottle-demo.gif)
+
 ## Why
 
 A reminder starts at a time, but work starts again at a moment. A TODO file helps only if you remember to open it. This plugin is for people who often change projects, servers and coding agents.
